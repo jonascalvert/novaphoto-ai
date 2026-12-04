@@ -6,7 +6,7 @@ drop policy if exists "profile self read" on profiles;create policy "profile sel
 drop policy if exists "profile self insert" on profiles;create policy "profile self insert" on profiles for insert with check(auth.uid()=id);
 drop policy if exists "jobs self read" on photo_jobs;create policy "jobs self read" on photo_jobs for select using(auth.uid()=user_id);
 drop policy if exists "jobs self insert" on photo_jobs;create policy "jobs self insert" on photo_jobs for insert with check(auth.uid()=user_id);
-create policy "transactions self read" on credit_transactions for select using(auth.uid()=user_id);
+drop policy if exists "transactions self read" on credit_transactions;create policy "transactions self read" on credit_transactions for select using(auth.uid()=user_id);
 
 
 create table if not exists photo_assets (
