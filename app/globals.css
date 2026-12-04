@@ -127,3 +127,5 @@ body{-webkit-overflow-scrolling:touch}
 .actual-tool-showcase-card img{display:block;width:100%;height:auto}
 .actual-tool-showcase-hint{margin:14px 0 0;color:#858da3;font-size:13px;text-align:center}
 @media(max-width:650px){.actual-tool-showcase-card{border-radius:16px}.actual-tool-showcase-hint{font-size:12px;padding:0 10px}}
+
+.demo-note{margin:18px auto 0;color:#7d82a3;font-size:13px}

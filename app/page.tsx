@@ -4,17 +4,17 @@ import {Upload,Sparkles,ScanFace,Maximize,Eraser,Shirt,Download,WandSparkles,Sli
 import {savePrivatePhoto} from '../lib/photoVault';
 import {supabase} from '../lib/supabase';
 const beforeAfterDemos=[
- {title:'Portrait naturel',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=85',before:'brightness(78%) saturate(72%) contrast(88%) blur(.5px)',after:'brightness(106%) saturate(108%) contrast(106%)'},
- {title:'Photo extérieure',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=85',before:'brightness(76%) saturate(68%) contrast(86%)',after:'brightness(105%) saturate(112%) contrast(108%)'},
- {title:'Détails & netteté',img:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=85',before:'brightness(80%) saturate(70%) contrast(90%) blur(1px)',after:'brightness(104%) saturate(110%) contrast(110%)'}
+ {title:'Portrait naturel',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=85',before:'brightness(72%) saturate(60%) contrast(84%) blur(1px)',after:'none'},
+ {title:'Paysage & voyage',img:'https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=1200&q=85',before:'brightness(78%) saturate(45%) contrast(80%) blur(.8px)',after:'none'},
+ {title:'Photo produit',img:'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1200&q=85',before:'brightness(74%) saturate(55%) contrast(82%) blur(1.4px) sepia(18%)',after:'none'}
 ];
 const toolDemos=[
- {name:'Préserver le visage',desc:'Identité et traits naturels',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=88',before:'brightness(78%) saturate(72%) contrast(90%) blur(.7px)',after:'brightness(106%) saturate(108%) contrast(106%)',tag:'Visage'},
- {name:'Upscale 4K',desc:'Plus de détails, haute résolution',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=88',before:'brightness(82%) contrast(88%) blur(1.4px)',after:'brightness(104%) contrast(112%) saturate(108%)',tag:'4K'},
- {name:'Arrière-plan',desc:'Suppression et PNG transparent',img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=88',before:'brightness(96%)',after:'brightness(108%) contrast(105%) saturate(102%)',tag:'PNG'},
- {name:'T-shirt Ready',desc:'Fichier propre pour impression',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=88',before:'brightness(90%) contrast(90%)',after:'brightness(106%) contrast(118%) saturate(105%)',tag:'PRINT'},
- {name:'Retouche manuelle',desc:'Réglages sans crédits IA',img:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=88',before:'brightness(80%) saturate(76%) contrast(90%)',after:'brightness(108%) saturate(114%) contrast(108%)',tag:'MANUEL'},
- {name:'Amélioration Pro',desc:'Lumière, netteté et couleurs',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88',before:'brightness(74%) saturate(70%) contrast(86%)',after:'brightness(110%) saturate(125%) contrast(108%)',tag:'PRO'}
+ {name:'Préserver le visage',desc:'Identité et traits naturels',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=88',before:'brightness(78%) saturate(72%) contrast(90%) blur(.7px)',after:'none',tag:'Visage'},
+ {name:'Upscale 4K',desc:'Plus de détails, haute résolution',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=88',before:'brightness(82%) contrast(88%) blur(1.4px)',after:'none',tag:'4K'},
+ {name:'Arrière-plan',desc:'Suppression et PNG transparent',img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=88',before:'brightness(96%)',after:'none',tag:'PNG'},
+ {name:'T-shirt Ready',desc:'Fichier propre pour impression',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=88',before:'brightness(90%) contrast(90%)',after:'none',tag:'PRINT'},
+ {name:'Retouche manuelle',desc:'Réglages sans crédits IA',img:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=88',before:'brightness(80%) saturate(76%) contrast(90%)',after:'none',tag:'MANUEL'},
+ {name:'Amélioration Pro',desc:'Lumière, netteté et couleurs',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88',before:'brightness(74%) saturate(70%) contrast(86%)',after:'none',tag:'PRO'}
 ];
 const toolList=[['Amélioration Pro',Sparkles,'Lumière, netteté et couleurs'],['Préserver le visage',ScanFace,'Identité et traits naturels'],['Upscale 4K',Maximize,'Plus de détails, haute résolution'],['Arrière-plan',Eraser,'Suppression et PNG transparent'],['T-shirt Ready',Shirt,'Fichier propre pour impression'],['Retouche manuelle',SlidersHorizontal,'Réglages sans crédits IA']];
 type Item={file:File;src:string;result?:string;status:'ready'|'processing'|'done'|'error';error?:string;selected:boolean;saved?:boolean};
@@ -79,6 +79,7 @@ export default function Home(){
     <div className="compare-copy"><h3>{d.title}</h3><p>Glissez pour comparer, puis testez votre propre photo.</p></div>
    </article>)}
   </div>
+  <p className="demo-note">Exemples illustratifs · le résultat dépend de la qualité de la photo d’origine.</p>
   <button className="primary compare-cta" onClick={()=>{document.getElementById('studio')?.scrollIntoView({behavior:'smooth'});setTimeout(()=>input.current?.click(),500)}}><WandSparkles/> Essayer avec ma photo</button>
  </section>
  <section id="features" className="tool-demo-section">
