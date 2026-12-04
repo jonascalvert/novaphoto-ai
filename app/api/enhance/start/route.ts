@@ -1,4 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server';
+import {SUPABASE_URL,SUPABASE_KEY} from '../../../../lib/supabaseConfig';
 export const runtime='nodejs';
 const instructions:Record<string,string>={
 'Amélioration Pro':'Edit this exact photo professionally: natural exposure, white balance, contrast, color, clarity and sharpness. Preserve composition and every person identity, facial geometry, skin tone, age and expression. Do not add or remove people or objects.',
@@ -11,8 +12,8 @@ const json=(d:any,s=200)=>NextResponse.json(d,{status:s,headers:{'Cache-Control'
 export async function POST(req:NextRequest){try{
  const auth=req.headers.get('authorization')||'';
  if(!auth.startsWith('Bearer '))return json({error:'Connexion requise.',code:'AUTH_REQUIRED'},401);
- const sb='https://gcbqmdfjbsymlnesroxe.supabase.co';
- const apikey='sb_publishable_5AWge0dzpaF_fVNNpkfugg_BQaAAmD5';
+ const sb=SUPABASE_URL;
+ const apikey=SUPABASE_KEY;
  const userRes=await fetch(sb+'/auth/v1/user',{headers:{Authorization:auth,apikey},cache:'no-store'});
  if(!userRes.ok)return json({error:'Session invalide. Reconnectez-vous.',code:'AUTH_REQUIRED'},401);
  const form=await req.formData(),file=form.get('image'),tool=String(form.get('tool')||'Amélioration Pro'),style=String(form.get('style')||'Portrait photographe');

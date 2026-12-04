@@ -1,9 +1,7 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {createClient} from '@supabase/supabase-js';
+import {SUPABASE_URL as url,SUPABASE_KEY as anon} from '../../../../lib/supabaseConfig';
 export const runtime='nodejs';
-
-const url=process.env.NEXT_PUBLIC_SUPABASE_URL||'https://gcbqmdfjbsymlnesroxe.supabase.co';
-const anon=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||'sb_publishable_5AWge0dzpaF_fVNNpkfugg_BQaAAmD5';
 
 export async function GET(req:NextRequest){
  try{

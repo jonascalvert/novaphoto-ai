@@ -1,9 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
+import { SUPABASE_URL, SUPABASE_KEY } from './supabaseConfig';
 
-const url=process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://gcbqmdfjbsymlnesroxe.supabase.co';
-const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_5AWge0dzpaF_fVNNpkfugg_BQaAAmD5';
-
-export const supabase=createClient(url,key,{
+export const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{
   auth:{
     persistSession:true,
     autoRefreshToken:true,
