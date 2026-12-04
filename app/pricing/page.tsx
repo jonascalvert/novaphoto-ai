@@ -30,21 +30,21 @@ export default function Pricing(){
     setMsg('Abonnement PayPal créé. Vérification du paiement en cours avant activation des crédits.');
    },
    onError:function(){setMsg('Impossible de charger ou créer l’abonnement PayPal. Réessayez.')}
-  }).render('#'+containerId)
+  }).render('#'+containerId).then(()=>{el.querySelector('.paypal-loading')?.remove()}).catch(()=>{const l=el.querySelector('.paypal-loading');if(l)l.textContent='PayPal indisponible pour le moment.'})
  };
  renderPlan('paypal-pro-subscription',PRO_PLAN_ID,'pro','black');
  renderPlan('paypal-business-subscription',BUSINESS_PLAN_ID,'business','gold',1);
 },[ready]);
  return <main className="page-shell" style={{textAlign:'center'}}>
-  <Script src="https://www.paypal.com/sdk/js?client-id=AWg06xFq0dApmkQQXBM2aDw9Y-mUs84VwIIpQd9lJDQbqD-1COM5tQUmbG4VPB5VbjqxV_nEkSY_Opdu&vault=true&intent=subscription" strategy="afterInteractive" onLoad={()=>setReady(true)}/>
+  <Script src="https://www.paypal.com/sdk/js?client-id=AWg06xFq0dApmkQQXBM2aDw9Y-mUs84VwIIpQd9lJDQbqD-1COM5tQUmbG4VPB5VbjqxV_nEkSY_Opdu&vault=true&intent=subscription" strategy="afterInteractive" onReady={()=>setReady(true)}/>
   <Link href="/">← NovaPhoto AI</Link>
   <div className="eyebrow" style={{marginTop:24}}>FORMULES PREMIUM</div>
   <h1 style={{fontSize:48}}>Choisissez votre formule</h1>
   <p style={{color:'#9299ad'}}>20 crédits sont offerts à la création du compte. Après épuisement, un abonnement est requis pour continuer les retouches IA.</p>
   <div className="pricing-grid">
-   <article className="price-card"><h2>Gratuit</h2><div className="price">0 €</div><p>20 crédits gratuits · puis abonnement requis</p><Link href="/login"><button>Créer mon compte</button></Link></article>
-   <article className="price-card featured"><span className="plan-badge">ABONNEMENT</span><h2>Pro</h2><div className="price">14,99 € / mois</div><p>500 crédits · HD/4K · sans filigrane</p><button className="primary" style={{width:'100%',justifyContent:'center',marginTop:18}} onClick={()=>goStripe(STRIPE_PRO)}>Payer avec Stripe</button><div style={{margin:'14px 0',color:'#9299ad'}}>ou</div><div id="paypal-pro-subscription" style={{minHeight:45}}><span style={{color:'#9299ad'}}>Chargement PayPal…</span></div></article>
-   <article className="price-card"><h2>Business</h2><div className="price">39,99 € / mois</div><p>2000 crédits · lots · usage commercial</p><button className="primary" style={{width:'100%',justifyContent:'center',marginTop:18}} onClick={()=>goStripe(STRIPE_BUSINESS)}>Payer avec Stripe</button><div style={{margin:'14px 0',color:'#9299ad'}}>ou</div><div id="paypal-business-subscription" style={{minHeight:45}}><span style={{color:'#9299ad'}}>Chargement PayPal…</span></div></article>
+   <article className="price-card"><h2>Gratuit</h2><div className="price">0 €</div><p>20 crédits gratuits · puis abonnement requis</p><Link href="/login?mode=signup"><button>Créer mon compte</button></Link></article>
+   <article className="price-card featured"><span className="plan-badge">ABONNEMENT</span><h2>Pro</h2><div className="price">14,99 € / mois</div><p>500 crédits · HD/4K · sans filigrane</p><button className="primary" style={{width:'100%',justifyContent:'center',marginTop:18}} onClick={()=>goStripe(STRIPE_PRO)}>Payer avec Stripe</button><div style={{margin:'14px 0',color:'#9299ad'}}>ou</div><div id="paypal-pro-subscription" style={{minHeight:45}}><span className="paypal-loading" style={{color:'#9299ad'}}>Chargement PayPal…</span></div></article>
+   <article className="price-card"><h2>Business</h2><div className="price">39,99 € / mois</div><p>2000 crédits · lots · usage commercial</p><button className="primary" style={{width:'100%',justifyContent:'center',marginTop:18}} onClick={()=>goStripe(STRIPE_BUSINESS)}>Payer avec Stripe</button><div style={{margin:'14px 0',color:'#9299ad'}}>ou</div><div id="paypal-business-subscription" style={{minHeight:45}}><span className="paypal-loading" style={{color:'#9299ad'}}>Chargement PayPal…</span></div></article>
    <article className="price-card"><h2>Crédits supplémentaires</h2><div className="price">À partir de 100</div><p>Ajoutez la quantité de crédits souhaitée après votre abonnement.</p><Link href="/credits"><button className="primary">Choisir une quantité</button></Link></article>
   </div>
   {msg&&<div className="auth-msg" style={{maxWidth:700,margin:'24px auto 0'}}>{msg}</div>}
