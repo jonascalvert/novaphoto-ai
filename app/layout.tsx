@@ -1,4 +1,5 @@
 import './globals.css';
+import RefCapture from './ref-capture';
 const siteUrl='https://novaphoto-ai.webflow.io';
 const title='NovaPhoto AI — Retouche photo par IA, des photos pro en un clic';
 const description='Améliorez vos photos avec l’IA : portrait naturel, upscale 4K, suppression d’arrière-plan, fichier prêt pour t-shirt et retouche manuelle. 20 crédits offerts à l’inscription.';
@@ -15,4 +16,4 @@ export const metadata={
  robots:{index:true,follow:true},
 };
 export const viewport={themeColor:'#070914'};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="fr"><body>{children}</body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="fr"><body><RefCapture/>{children}</body></html>}
