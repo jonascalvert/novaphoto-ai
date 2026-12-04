@@ -4,16 +4,16 @@ import {Upload,Sparkles,ScanFace,Maximize,Eraser,Shirt,Download,WandSparkles,Sli
 import {savePrivatePhoto} from '../lib/photoVault';
 import {supabase} from '../lib/supabase';
 const beforeAfterDemos=[
- {title:'Portrait naturel',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=85',before:'brightness(72%) saturate(60%) contrast(84%) blur(1px)',after:'none'},
- {title:'Paysage & voyage',img:'https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=1200&q=85',before:'brightness(78%) saturate(45%) contrast(80%) blur(.8px)',after:'none'},
- {title:'Photo produit',img:'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1200&q=85',before:'brightness(74%) saturate(55%) contrast(82%) blur(1.4px) sepia(18%)',after:'none'}
+ {title:'Portrait naturel',img:'https://images.unsplash.com/photo-1682902864912-4c21775dabc3?auto=format&fit=crop&w=1200&q=85',before:'brightness(72%) saturate(60%) contrast(84%) blur(1px)',after:'none'},
+ {title:'Lumière extérieure',img:'https://images.unsplash.com/photo-1792714722384-4cdc8b7502ca?auto=format&fit=crop&w=1200&q=85',before:'brightness(78%) saturate(45%) contrast(80%) blur(.8px)',after:'none'},
+ {title:'Photo produit',img:'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1200&q=85',before:'brightness(74%) saturate(55%) contrast(82%) blur(1.4px) sepia(18%)',after:'none'}
 ];
 const toolDemos=[
  {name:'Préserver le visage',desc:'Identité et traits naturels',img:'https://images.unsplash.com/photo-1782929089740-2facba4dccef?auto=format&fit=crop&w=1200&q=88',before:'brightness(78%) saturate(72%) contrast(90%) blur(.7px)',after:'none',tag:'Visage'},
- {name:'Upscale 4K',desc:'Plus de détails, haute résolution',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=88',before:'brightness(82%) contrast(88%) blur(1.4px)',after:'none',tag:'4K'},
- {name:'Arrière-plan',desc:'Suppression et PNG transparent',img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=88',before:'brightness(96%)',after:'none',tag:'PNG'},
+ {name:'Upscale 4K',desc:'Plus de détails, haute résolution',img:'https://images.unsplash.com/photo-1789301920054-f4a433b09d43?auto=format&fit=crop&w=1200&q=88',before:'brightness(82%) contrast(88%) blur(1.4px)',after:'none',tag:'4K'},
+ {name:'Arrière-plan',desc:'Suppression et PNG transparent',img:'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1200&q=88',before:'brightness(96%)',after:'none',tag:'PNG'},
  {name:'T-shirt Ready',desc:'Fichier propre pour impression',img:'https://images.unsplash.com/photo-1678951560818-3a872978a0da?auto=format&fit=crop&w=1200&q=88',before:'brightness(90%) contrast(90%)',after:'none',tag:'PRINT'},
- {name:'Retouche manuelle',desc:'Réglages sans crédits IA',img:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=88',before:'brightness(80%) saturate(76%) contrast(90%)',after:'none',tag:'MANUEL'},
+ {name:'Retouche manuelle',desc:'Réglages sans crédits IA',img:'https://images.unsplash.com/photo-1778114016423-22f020b84168?auto=format&fit=crop&w=1200&q=88',before:'brightness(80%) saturate(76%) contrast(90%)',after:'none',tag:'MANUEL'},
  {name:'Amélioration Pro',desc:'Lumière, netteté et couleurs',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88',before:'brightness(74%) saturate(70%) contrast(86%)',after:'none',tag:'PRO'}
 ];
 const toolList=[['Amélioration Pro',Sparkles,'Lumière, netteté et couleurs'],['Préserver le visage',ScanFace,'Identité et traits naturels'],['Upscale 4K',Maximize,'Plus de détails, haute résolution'],['Arrière-plan',Eraser,'Suppression et PNG transparent'],['T-shirt Ready',Shirt,'Fichier propre pour impression'],['Retouche manuelle',SlidersHorizontal,'Réglages sans crédits IA']];
