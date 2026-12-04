@@ -9,10 +9,10 @@ const beforeAfterDemos=[
  {title:'Photo produit',img:'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1200&q=85',before:'brightness(74%) saturate(55%) contrast(82%) blur(1.4px) sepia(18%)',after:'none'}
 ];
 const toolDemos=[
- {name:'Préserver le visage',desc:'Identité et traits naturels',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=88',before:'brightness(78%) saturate(72%) contrast(90%) blur(.7px)',after:'none',tag:'Visage'},
+ {name:'Préserver le visage',desc:'Identité et traits naturels',img:'https://images.unsplash.com/photo-1782929089740-2facba4dccef?auto=format&fit=crop&w=1200&q=88',before:'brightness(78%) saturate(72%) contrast(90%) blur(.7px)',after:'none',tag:'Visage'},
  {name:'Upscale 4K',desc:'Plus de détails, haute résolution',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=88',before:'brightness(82%) contrast(88%) blur(1.4px)',after:'none',tag:'4K'},
  {name:'Arrière-plan',desc:'Suppression et PNG transparent',img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=88',before:'brightness(96%)',after:'none',tag:'PNG'},
- {name:'T-shirt Ready',desc:'Fichier propre pour impression',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=88',before:'brightness(90%) contrast(90%)',after:'none',tag:'PRINT'},
+ {name:'T-shirt Ready',desc:'Fichier propre pour impression',img:'https://images.unsplash.com/photo-1678951560818-3a872978a0da?auto=format&fit=crop&w=1200&q=88',before:'brightness(90%) contrast(90%)',after:'none',tag:'PRINT'},
  {name:'Retouche manuelle',desc:'Réglages sans crédits IA',img:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=88',before:'brightness(80%) saturate(76%) contrast(90%)',after:'none',tag:'MANUEL'},
  {name:'Amélioration Pro',desc:'Lumière, netteté et couleurs',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88',before:'brightness(74%) saturate(70%) contrast(86%)',after:'none',tag:'PRO'}
 ];
